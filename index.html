@@ -1,0 +1,213 @@
+<!-- ================= index.html ================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hack Club</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <h2>🚀 Hack Club</h2>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#plan">Plan</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#join">Join</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <h1 class="fade-in">Build. Learn. Collaborate.</h1>
+    <p class="fade-in delay">Student-led coding club using GitHub</p>
+    <button class="btn">Join Now</button>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="card slide-up">
+    <h2>About Us</h2>
+    <p>We are a student-led club where we build real projects and collaborate.</p>
+  </section>
+
+  <!-- PLAN -->
+  <section id="plan" class="card slide-up">
+    <h2>1-Month Plan</h2>
+    <ul>
+      <li>Week 1: Build & Upload</li>
+      <li>Week 2: Commits & Improve</li>
+      <li>Week 3: Collaboration & PR</li>
+      <li>Week 4: Team Project & Demo</li>
+    </ul>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="card slide-up">
+    <h2>Projects</h2>
+    <p>Websites, games, and tools built by students.</p>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="card slide-up">
+    <h2>Project Gallery</h2>
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="images/project1.png" alt="Project 1">
+        <p>Portfolio Website</p>
+      </div>
+      <div class="gallery-item">
+        <img src="images/project2.png" alt="Project 2">
+        <p>Quiz Game</p>
+      </div>
+      <div class="gallery-item">
+        <img src="images/project3.png" alt="Project 3">
+        <p>School Tool</p>
+      </div>
+      <div class="gallery-item">
+        <img src="images/project4.png" alt="Project 4">
+        <p>Mini App</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="join" class="card slide-up">
+    <h2>Join Us</h2>
+    <p>Be part of something awesome. Learn by building.</p>
+    <button class="btn">Get Started</button>
+  </section>
+
+  <footer>
+    <p>Made with ❤️ by Students</p>
+  </footer>
+
+  <script>
+    const elements = document.querySelectorAll('.slide-up');
+    window.addEventListener('scroll', () => {
+      elements.forEach(el => {
+        const position = el.getBoundingClientRect().top;
+        if (position < window.innerHeight - 100) {
+          el.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
+
+
+/* ================= style.css ================= */
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f172a;
+  color: white;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  background: rgba(0,0,0,0.6);
+  position: sticky;
+  top: 0;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #2563eb, #9333ea);
+}
+
+h1 {
+  font-size: 3rem;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  background: #38bdf8;
+  color: black;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+}
+
+.card {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #1e293b;
+  border-radius: 15px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.gallery-item {
+  background: #0f172a;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.gallery-item img {
+  width: 100%;
+}
+
+.gallery-item:hover {
+  transform: scale(1.05);
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+}
+
+.fade-in.delay {
+  animation-delay: 0.5s;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.slide-up {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: 0.6s;
+}
+
+.slide-up.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #020617;
+}
